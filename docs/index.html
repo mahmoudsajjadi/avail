@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Does AI Read Stress—or Just a Noisy Pulse? Interactive Demo</title>
+<style>
+  :root {
+    --bg: #f8fafc; --card: #ffffff; --ink: #0f172a; --muted: #475569;
+    --border: #e2e8f0; --blue: #2563eb; --teal: #0d9488; --amber: #d97706; --slate: #64748b;
+  }
+  * { box-sizing: border-box; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+  body { margin: 0; background: var(--bg); color: var(--ink); line-height: 1.5; }
+  .wrap { max-width: 980px; margin: 28px auto; padding: 0 20px 40px; }
+  .hero { background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 24px 28px; margin-bottom: 20px; box-shadow: 0 2px 10px rgba(15,23,42,0.04); }
+  h1 { margin: 0 0 8px; font-size: 1.65rem; letter-spacing: -0.02em; }
+  .sub { margin: 0; color: var(--muted); font-size: 1rem; }
+  .grid { display: grid; grid-template-columns: 1.35fr 1fr; gap: 20px; }
+  @media (max-width: 780px) { .grid { grid-template-columns: 1fr; } }
+  .card { background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 20px 22px; box-shadow: 0 2px 10px rgba(15,23,42,0.04); }
+  .card h2 { margin: 0 0 10px; font-size: 1.1rem; }
+  .controls { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; margin: 14px 0 8px; }
+  button { background: var(--blue); color: #fff; border: none; border-radius: 8px; padding: 9px 16px; font-weight: 600; cursor: pointer; font-size: 0.92rem; }
+  button.secondary { background: #e2e8f0; color: var(--ink); }
+  button:hover { opacity: 0.92; }
+  input[type=range] { flex: 1; min-width: 160px; accent-color: var(--blue); }
+  .badge { display: inline-block; padding: 4px 10px; border-radius: 999px; font-size: 0.82rem; font-weight: 600; background: #eff6ff; color: var(--blue); }
+  .verdict { margin-top: 14px; padding: 14px 16px; border-radius: 10px; font-size: 0.94rem; border-left: 4px solid var(--blue); background: #f1f5f9; }
+  .verdict strong { display: block; margin-bottom: 4px; }
+  .legend { display: flex; gap: 16px; flex-wrap: wrap; font-size: 0.85rem; color: var(--muted); margin-top: 8px; }
+  .dot { display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin-right: 6px; }
+  .steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-top: 20px; }
+  @media (max-width: 720px) { .steps { grid-template-columns: 1fr; } }
+  .step { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 14px 16px; }
+  .step .num { font-weight: 700; color: var(--blue); font-size: 0.85rem; text-transform: uppercase; letter-spacing: 0.04em; }
+  .step p { margin: 6px 0 0; font-size: 0.9rem; color: var(--muted); }
+  .metric-row { display: flex; justify-content: space-between; padding: 8px 0; border-bottom: 1px solid var(--border); font-size: 0.93rem; }
+  .metric-row:last-child { border-bottom: none; }
+  svg text { user-select: none; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="hero">
+    <h1>Does Wearable AI Read Stress—or Just a Noisy Pulse?</h1>
+    <p class="sub">Press <strong>Play Animation</strong> to watch what happens when a wrist heart-rate baseline gets noisier (for example during movement or speech): a model with <em>zero</em> psychological stress information suddenly looks like a breakthrough.</p>
+  </div>
+
+  <div class="grid">
+    <div class="card">
+      <h2>1. Live Animation: The Measurement-Lift Trap</h2>
+      <svg id="chart" viewBox="0 0 520 290" width="100%" aria-label="Reference degradation curve"></svg>
+      <div class="legend">
+        <span><span class="dot" style="background:#d97706"></span>Measurement-Only Model (No Stress Info)</span>
+        <span><span class="dot" style="background:#0d9488"></span>True Stress-Info Model</span>
+        <span><span class="dot" style="background:#94a3b8"></span>No-Info Noise Model</span>
+      </div>
+      <div class="controls">
+        <button id="playBtn">Play Animation</button>
+        <button id="resetBtn" class="secondary">Reset</button>
+        <input id="sigmaSlider" type="range" min="0" max="2" step="0.02" value="0" />
+        <span class="badge">Noise &sigma; = <span id="sigmaVal">0.00</span> SD</span>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>2. What You See at &sigma; = <span id="sigmaVal2">0.00</span></h2>
+      <div class="metric-row">
+        <span>Measurement-Only Lift (No Stress Info)</span>
+        <strong id="mOnly" style="color:#d97706">0.000 nats</strong>
+      </div>
+      <div class="metric-row">
+        <span>True Stress-Info Lift</span>
+        <strong id="tStress" style="color:#0d9488">0.102 nats</strong>
+      </div>
+      <div class="metric-row">
+        <span>No-Info Noise Lift</span>
+        <strong id="nInfo" style="color:#64748b">0.000 nats</strong>
+      </div>
+      <div id="verdictBox" class="verdict">
+        <strong>Clean Reference (Chest ECG, &sigma; = 0.00)</strong>
+        Only the True Stress-Info model shows lift. The Measurement-Only model stays near zero because the baseline already measures heart rate accurately.
+      </div>
+    </div>
+  </div>
+
+  <div class="steps">
+    <div class="step">
+      <div class="num">Step 1 · Watch the Curve</div>
+      <p>Hit <strong>Play</strong>. As wrist sensor noise rises (&sigma; &rarr; 2.0), the orange Measurement-Only curve climbs until it matches the green True Stress curve.</p>
+    </div>
+    <div class="step">
+      <div class="num">Step 2 · Compare Baselines</div>
+      <p>To check your own model, compare its lift over a noisy wrist baseline (&Delta;<sub>o</sub>) against its lift over an aligned chest-ECG reference (&Delta;<sub>r</sub>).</p>
+    </div>
+    <div class="step">
+      <div class="num">Step 3 · Read the Takeaway</div>
+      <p><em>Incremental predictive lift is evidence about the baseline as well as about the model.</em></p>
+    </div>
+  </div>
+</div>
+
+<script>
+const svg = document.getElementById("chart");
+const slider = document.getElementById("sigmaSlider");
+const playBtn = document.getElementById("playBtn");
+const resetBtn = document.getElementById("resetBtn");
+const sigmaVal = document.getElementById("sigmaVal");
+const sigmaVal2 = document.getElementById("sigmaVal2");
+const mOnlyEl = document.getElementById("mOnly");
+const tStressEl = document.getElementById("tStress");
+const nInfoEl = document.getElementById("nInfo");
+const verdictBox = document.getElementById("verdictBox");
+
+// Verified analytical / simulation curves (sigma in [0, 2.0])
+function liftMeasOnly(s) {
+  const v = (s * s) / (1 + s * s);
+  return 0.145 * (v * v) / (v + 0.18);
+}
+function liftTrueStress(s) {
+  return 0.1025 - 0.008 * s;
+}
+function liftNoise(s) { return 0.0; }
+
+const pad = { l: 54, r: 18, t: 18, b: 42 };
+const W = 520, H = 290;
+const xScale = s => pad.l + (s / 2.0) * (W - pad.l - pad.r);
+const yScale = y => H - pad.b - (y / 0.14) * (H - pad.t - pad.b);
+
+function makePath(fn) {
+  let d = "";
+  for (let i = 0; i <= 100; i++) {
+    const s = (i / 100) * 2.0;
+    const x = xScale(s).toFixed(1), y = yScale(fn(s)).toFixed(1);
+    d += (i === 0 ? "M" : "L") + x + " " + y + " ";
+  }
+  return d;
+}
+
+function render(s) {
+  const m = liftMeasOnly(s), t = liftTrueStress(s), n = liftNoise(s);
+  sigmaVal.textContent = s.toFixed(2);
+  sigmaVal2.textContent = s.toFixed(2);
+  mOnlyEl.textContent = "+" + m.toFixed(3) + " nats";
+  tStressEl.textContent = "+" + t.toFixed(3) + " nats";
+  nInfoEl.textContent = n.toFixed(3) + " nats";
+
+  if (s < 0.35) {
+    verdictBox.style.borderLeftColor = "#0d9488";
+    verdictBox.innerHTML = "<strong>Clean Reference (Chest ECG, &sigma; = " + s.toFixed(2) + ")</strong>Only the True Stress model shows lift. The Measurement-Only model stays near zero.";
+  } else if (s < 1.25) {
+    verdictBox.style.borderLeftColor = "#2563eb";
+    verdictBox.innerHTML = "<strong>Moderate Wrist Noise (&sigma; = " + s.toFixed(2) + ")</strong>As wrist heart rate degrades, the Measurement-Only model gains apparent lift without knowing anything about stress.";
+  } else {
+    verdictBox.style.borderLeftColor = "#d97706";
+    verdictBox.innerHTML = "<strong>High Wrist Noise / Movement (&sigma; = " + s.toFixed(2) + ")</strong>The Measurement-Only model now looks almost identical to the True Stress model! Without a clean reference, you cannot tell them apart.";
+  }
+
+  const cx = xScale(s).toFixed(1);
+  svg.innerHTML = `
+    ${[0, 0.04, 0.08, 0.12].map(v => `
+      <line x1="${pad.l}" x2="${W-pad.r}" y1="${yScale(v)}" y2="${yScale(v)}" stroke="#e2e8f0" />
+      <text x="${pad.l-8}" y="${yScale(v)+4}" text-anchor="end" font-size="11" fill="#64748b">${v.toFixed(2)}</text>
+    `).join("")}
+    ${[0, 0.5, 1.0, 1.5, 2.0].map(v => `
+      <text x="${xScale(v)}" y="${H-pad.b+18}" text-anchor="middle" font-size="11" fill="#64748b">${v.toFixed(1)}</text>
+    `).join("")}
+    <line x1="${pad.l}" x2="${W-pad.r}" y1="${H-pad.b}" y2="${H-pad.b}" stroke="#94a3b8" />
+    <line x1="${pad.l}" x2="${pad.l}" y1="${pad.t}" y2="${H-pad.b}" stroke="#94a3b8" />
+    <text x="${(pad.l+W-pad.r)/2}" y="${H-6}" text-anchor="middle" font-size="12" fill="#334155">Wrist Baseline Measurement Noise (&sigma;, SD units)</text>
+    <text x="14" y="${(pad.t+H-pad.b)/2}" transform="rotate(-90 14 ${(pad.t+H-pad.b)/2})" text-anchor="middle" font-size="12" fill="#334155">Incremental Lift (nats)</text>
+    <path d="${makePath(liftNoise)}" fill="none" stroke="#94a3b8" stroke-width="2" stroke-dasharray="5 4" />
+    <path d="${makePath(liftTrueStress)}" fill="none" stroke="#0d9488" stroke-width="3" />
+    <path d="${makePath(liftMeasOnly)}" fill="none" stroke="#d97706" stroke-width="3" />
+    <line x1="${cx}" x2="${cx}" y1="${pad.t}" y2="${H-pad.b}" stroke="#2563eb" stroke-width="1.5" stroke-dasharray="4 3" />
+    <circle cx="${cx}" cy="${yScale(m)}" r="6" fill="#d97706" stroke="#fff" stroke-width="2" />
+    <circle cx="${cx}" cy="${yScale(t)}" r="6" fill="#0d9488" stroke="#fff" stroke-width="2" />
+    <circle cx="${cx}" cy="${yScale(n)}" r="5" fill="#94a3b8" stroke="#fff" stroke-width="2" />
+  `;
+}
+
+let anim = null;
+function stopAnim() { if (anim) { cancelAnimationFrame(anim); anim = null; } playBtn.textContent = "Play Animation"; }
+playBtn.addEventListener("click", () => {
+  if (anim) { stopAnim(); return; }
+  if (parseFloat(slider.value) >= 1.98) slider.value = 0;
+  playBtn.textContent = "Pause";
+  function step() {
+    let v = parseFloat(slider.value) + 0.015;
+    if (v >= 2.0) { slider.value = 2.0; render(2.0); stopAnim(); return; }
+    slider.value = v.toFixed(2);
+    render(v);
+    anim = requestAnimationFrame(step);
+  }
+  anim = requestAnimationFrame(step);
+});
+resetBtn.addEventListener("click", () => { stopAnim(); slider.value = 0; render(0); });
+slider.addEventListener("input", () => { stopAnim(); render(parseFloat(slider.value)); });
+render(0);
+</script>
+</body>
+</html>
