@@ -1,0 +1,15 @@
+dataset,task,check,value
+WESAD,Stress_vs_Baseline,Elapsed time only (t/T),1.0
+WESAD,Stress_vs_Baseline,ACC motion only,0.6448860650647303
+WESAD,Stress_vs_Baseline,Wrist baseline only,0.8262145894042899
+WESAD,Stress_vs_Baseline,ECG reference baseline only,0.8838508574977308
+WESAD,Stress_vs_Baseline,PaPaGei-S: embedding only,0.7857617159508908
+WESAD,Stress_vs_Baseline,Random-Init (seed 42): embedding only,0.8475111068647591
+WESAD,Stress_vs_Baseline,Pulse-PPG: embedding only,0.8719772607844075
+WESAD,Stress_vs_Amusement,Elapsed time only (t/T),0.0
+WESAD,Stress_vs_Amusement,ACC motion only,0.7929301559684335
+WESAD,Stress_vs_Amusement,Wrist baseline only,0.862183868762816
+WESAD,Stress_vs_Amusement,ECG reference baseline only,0.8742310321257689
+WESAD,Stress_vs_Amusement,PaPaGei-S: embedding only,0.795159386068477
+WESAD,Stress_vs_Amusement,Random-Init (seed 42): embedding only,0.8561097992916175
+WESAD,Stress_vs_Amusement,Pulse-PPG: embedding only,0.851146461194308

@@ -1,0 +1,9 @@
+dataset,task,check,value
+CLAS,Cognitive_vs_Rest,Elapsed time only (block position),0.7264101016665893
+CLAS,Cognitive_vs_Rest,ACC motion only,0.5696643609860267
+CLAS,Cognitive_vs_Rest,PPG baseline only,0.588479643470591
+CLAS,Cognitive_vs_Rest,ECG reference baseline only,0.6393519335221206
+CLAS,Cognitive_vs_Video,Elapsed time only (block position),1.0
+CLAS,Cognitive_vs_Video,ACC motion only,0.4093338221598998
+CLAS,Cognitive_vs_Video,PPG baseline only,0.6211039942839404
+CLAS,Cognitive_vs_Video,ECG reference baseline only,0.6363247422956295

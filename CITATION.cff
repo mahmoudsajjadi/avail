@@ -1,0 +1,18 @@
+cff-version: 1.2.0
+message: "If you use avail-physio, please cite it as below."
+title: "avail-physio: Assessing Validity and Incremental Lift in physiological foundation models"
+version: 0.1.0
+license: MIT
+type: software
+abstract: "Tools for estimating incremental lift from physiological features or held-out predictions."
+authors:
+  - family-names: Sajjadi
+    given-names: Mahmoud
+    affiliation: "University of Nevada, Reno"
+keywords:
+  - photoplethysmography
+  - foundation models
+  - construct validity
+  - incremental validity
+  - measurement error
+  - stress
